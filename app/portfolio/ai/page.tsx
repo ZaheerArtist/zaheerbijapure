@@ -15,10 +15,14 @@ type Film = {
   year: string;
   logline: string;
   tools: string;
+  // Optional: a film hosted on this site instead of YouTube (paths under public/).
+  src?: string;
+  poster?: string;
 };
 
 // AI films: { id: <YouTube id>, title, genre, year, logline, tools }. Empty fields are hidden.
 const films: Film[] = [
+  { id: 'elegance-in-motion', title: 'Elegance in Motion', genre: 'AI fashion film', year: '2026', logline: '', tools: '', src: '/videos/elegance-in-motion.mp4', poster: '/images/films-ai/elegance-in-motion.jpg' },
   { id: 'xQ4nvfIa0vM', title: 'From Previz to Final Frame', genre: 'AI film', year: '', logline: '', tools: '' },
   { id: 'Qkfv8MbizyA', title: 'After Midnight', genre: 'AI film', year: '', logline: '', tools: '' },
   { id: 'VJ-GlgECLDs', title: 'Innocence', genre: 'AI film', year: '', logline: '', tools: '' },
@@ -37,7 +41,7 @@ const method = [
   { slug: 'Shot 04', name: 'The Finish', text: 'Composited, graded and cut in Photoshop, After Effects and Premiere, with the same care as a VFX shot for film.' },
 ];
 
-const thumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const thumb = (f: Film) => (f.poster ? BASE + f.poster : `https://i.ytimg.com/vi/${f.id}/hqdefault.jpg`);
 
 export default function AIPortfolio() {
   const [film, setFilm] = useState<Film | null>(null);
@@ -122,7 +126,7 @@ export default function AIPortfolio() {
 
           <button type="button" className={s.feature} onClick={() => setFilm(lead)} aria-label={`Play ${lead.title}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumb(lead.id)} alt="" />
+            <img src={thumb(lead)} alt="" />
             <span className={s.featureText}>
               <span className={s.meta}>
                 {meta(lead.genre, lead.year)}
@@ -140,7 +144,7 @@ export default function AIPortfolio() {
               <button key={f.id} type="button" className={s.film} onClick={() => setFilm(f)} aria-label={`Play ${f.title}`}>
                 <span className={s.filmPic}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={thumb(f.id)} alt="" loading="lazy" />
+                  <img src={thumb(f)} alt="" loading="lazy" />
                   <span className={s.playTag}>
                     <FaPlay aria-hidden="true" /> Play
                   </span>
@@ -217,21 +221,35 @@ export default function AIPortfolio() {
               </button>
             </div>
             <div className={s.video}>
-              <iframe
-                src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0`}
-                title={film.title}
-                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
-                allowFullScreen
-              />
+              {film.src ? (
+                <video
+                  src={BASE + film.src}
+                  poster={film.poster ? BASE + film.poster : undefined}
+                  controls
+                  autoPlay
+                  playsInline
+                  preload="metadata"
+                  title={film.title}
+                />
+              ) : (
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0`}
+                  title={film.title}
+                  allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                  allowFullScreen
+                />
+              )}
             </div>
             <div className={s.modalBody}>
               <span className={s.meta}>
                 {meta(film.genre, film.year, film.tools)}
               </span>
               {film.logline && <p>{film.logline}</p>}
-              <a className={s.btn} style={{ width: 'fit-content' }} href={`https://youtu.be/${film.id}`} target="_blank" rel="noopener noreferrer">
-                Open on YouTube ↗
-              </a>
+              {!film.src && (
+                <a className={s.btn} style={{ width: 'fit-content' }} href={`https://youtu.be/${film.id}`} target="_blank" rel="noopener noreferrer">
+                  Open on YouTube ↗
+                </a>
+              )}
             </div>
           </div>
         </div>
