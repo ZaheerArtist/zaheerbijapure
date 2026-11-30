@@ -144,8 +144,9 @@ section{padding-block:clamp(72px,11vw,120px) 0}
 .proj .actions{margin-top:20px}
 .morefilms{margin-top:clamp(56px,8vw,90px)}
 .morefilms h3{font-family:var(--script);font-weight:400;font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
-.minis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media (max-width:640px){.minis{grid-template-columns:1fr}}
+.minis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:900px){.minis{grid-template-columns:repeat(2,1fr)}}
+.player video{position:absolute;inset:0;width:100%;height:100%;background:#000}
 .mini{display:block;text-decoration:none;background:var(--deep)}
 .mini .pic{display:block;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,var(--deep),#1b2b2d)}
 .mini img{width:100%;height:100%;object-fit:cover;display:block}
@@ -321,30 +322,31 @@ footer{padding-block:28px;text-align:center;font-family:var(--title);letter-spac
       <div class="head"><p class="eyebrow">The work</p><h2 class="h2">Selected films</h2><p class="sub">Short films and brand stories, directed with AI. Press play to watch.</p></div>
       <div class="projects">
         <article class="proj">
-          <div class="media"><button type="button" class="player" data-yt="xQ4nvfIa0vM" aria-label="Play From Previz to Final Frame"><img src="https://i.ytimg.com/vi/xQ4nvfIa0vM/hqdefault.jpg" alt="Still from From Previz to Final Frame" loading="lazy" onerror="this.remove()"><span class="pb">▶ Play film</span></button></div>
+          <div class="media"><button type="button" class="player" data-src="videos/elegance-in-motion.mp4" data-poster="images/films-ai/elegance-in-motion.jpg" aria-label="Play Elegance in Motion"><img src="images/films-ai/elegance-in-motion.jpg" alt="Still from Elegance in Motion: a cast dressed in white against a white studio" loading="lazy"><span class="pb">▶ Play film</span></button></div>
           <div>
-            <p class="idx">01 · AI film</p>
-            <h3>From Previz to Final Frame</h3>
+            <p class="idx">01 · AI fashion film</p>
+            <h3>Elegance in Motion</h3>
           </div>
         </article>
         <article class="proj flip">
-          <div class="media"><button type="button" class="player" data-yt="Qkfv8MbizyA" aria-label="Play After Midnight"><img src="https://i.ytimg.com/vi/Qkfv8MbizyA/hqdefault.jpg" alt="Still from After Midnight" loading="lazy" onerror="this.remove()"><span class="pb">▶ Play film</span></button></div>
+          <div class="media"><button type="button" class="player" data-yt="xQ4nvfIa0vM" aria-label="Play From Previz to Final Frame"><img src="https://i.ytimg.com/vi/xQ4nvfIa0vM/hqdefault.jpg" alt="Still from From Previz to Final Frame" loading="lazy" onerror="this.remove()"><span class="pb">▶ Play film</span></button></div>
           <div>
             <p class="idx">02 · AI film</p>
-            <h3>After Midnight</h3>
+            <h3>From Previz to Final Frame</h3>
           </div>
         </article>
         <article class="proj">
-          <div class="media"><button type="button" class="player" data-yt="VJ-GlgECLDs" aria-label="Play Innocence"><img src="https://i.ytimg.com/vi/VJ-GlgECLDs/hqdefault.jpg" alt="Still from Innocence" loading="lazy" onerror="this.remove()"><span class="pb">▶ Play film</span></button></div>
+          <div class="media"><button type="button" class="player" data-yt="Qkfv8MbizyA" aria-label="Play After Midnight"><img src="https://i.ytimg.com/vi/Qkfv8MbizyA/hqdefault.jpg" alt="Still from After Midnight" loading="lazy" onerror="this.remove()"><span class="pb">▶ Play film</span></button></div>
           <div>
             <p class="idx">03 · AI film</p>
-            <h3>Innocence</h3>
+            <h3>After Midnight</h3>
           </div>
         </article>
       </div>
       <div class="morefilms">
         <h3>More AI films</h3>
         <div class="minis">
+          <a class="mini" href="https://youtu.be/VJ-GlgECLDs" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/VJ-GlgECLDs/mqdefault.jpg" alt="Still from Innocence" loading="lazy" onerror="this.remove()"></span><b>Innocence ↗</b></a>
           <a class="mini" href="https://youtu.be/Cze-4Sl6rqk" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/Cze-4Sl6rqk/mqdefault.jpg" alt="Still from The Little Moment" loading="lazy" onerror="this.remove()"></span><b>The Little Moment ↗</b></a>
           <a class="mini" href="https://youtu.be/Xgi4iJWYF_w" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/Xgi4iJWYF_w/mqdefault.jpg" alt="Still from The Look" loading="lazy" onerror="this.remove()"></span><b>The Look ↗</b></a>
           <a class="mini" href="https://youtu.be/aCAQfk3F_4k" target="_blank" rel="noopener"><span class="pic"><img src="https://i.ytimg.com/vi/aCAQfk3F_4k/mqdefault.jpg" alt="Still from The Jester" loading="lazy" onerror="this.remove()"></span><b>The Jester ↗</b></a>
@@ -497,6 +499,17 @@ document.getElementById('yr').textContent=new Date().getFullYear();
   go();v.addEventListener('canplay',go);
   ['touchstart','pointerdown','scroll','keydown'].forEach(function(ev){addEventListener(ev,go,{passive:true,once:true});});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)go();});})();
+// Self-hosted films: load the video only when someone presses play.
+document.querySelectorAll('.player[data-src]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var v=document.createElement('video');
+    v.src=b.dataset.src;if(b.dataset.poster)v.poster=b.dataset.poster;
+    v.controls=true;v.autoplay=true;v.playsInline=true;v.preload='auto';
+    v.title=b.getAttribute('aria-label')||'Film';
+    b.replaceChildren(v);b.style.cursor='default';
+    var p=v.play();if(p&&p.catch)p.catch(function(){});
+  },{once:true});
+});
 // Load a YouTube player only when someone presses play.
 document.querySelectorAll('.player[data-yt]').forEach(function(b){
   b.addEventListener('click',function(){
